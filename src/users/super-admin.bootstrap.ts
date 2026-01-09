@@ -3,14 +3,11 @@ import { UsersRepository } from './users.repository';
 import { hashPassword } from 'src/common/utils/password.util';
 import { Role } from 'src/common/enum/role.enum';
 
-
 @Injectable()
 export class SuperAdminBootstrap implements OnModuleInit {
   private readonly logger = new Logger(SuperAdminBootstrap.name);
 
-  constructor(
-    private readonly usersRepo: UsersRepository,
-  ) {}
+  constructor(private readonly usersRepo: UsersRepository) {}
 
   async onModuleInit() {
     const existing = await this.usersRepo.findByEmail(
